@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { ZodError } from "zod";
+import { MulterError } from "multer";
 import { AppError } from "@shared/domain/errors";
 import { ApiResponse } from "../utils/api-response";
 
@@ -49,7 +50,17 @@ export const errorHandlerMiddleware = (
     return;
   }
 
-  // 3. Error dari library pihak ketiga yang kita kenali polanya
+  // 3. Error dari Multer (upload file) — file kebesaran, dsb
+  if (err instanceof MulterError) {
+    const message =
+      err.code === "LIMIT_FILE_SIZE"
+        ? "Ukuran file melebihi batas maksimal"
+        : err.message;
+    ApiResponse.error(res, 400, message, `UPLOAD_${err.code}`);
+    return;
+  }
+
+  // 4. Error dari library pihak ketiga yang kita kenali polanya
   if (err instanceof SyntaxError && "body" in err) {
     // Body JSON yang dikirim client tidak valid
     ApiResponse.error(
@@ -61,7 +72,7 @@ export const errorHandlerMiddleware = (
     return;
   }
 
-  // 4. Unknown/unexpected error (bug, error dari dependency, dsb)
+  // 5. Unknown/unexpected error (bug, error dari dependency, dsb)
   //    JANGAN pernah bocorkan err.message atau stack trace asli ke client
   //    di production — bisa jadi celah informasi untuk attacker.
   console.error("[UNEXPECTED ERROR]", err);
