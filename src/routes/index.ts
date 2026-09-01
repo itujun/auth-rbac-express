@@ -1,6 +1,7 @@
 import { Router } from "express";
 import authRoutes from "@modules/auth/presentation/auth.routes";
 import profileRoutes from "@modules/profile/presentation/profile.routes";
+import roleRoutes from "@modules/role/presentation/role.routes";
 
 const router = Router();
 
@@ -11,9 +12,9 @@ router.get("/health", (_req, res) => {
 
 router.use("/auth", authRoutes);
 router.use("/profile", profileRoutes);
+router.use("/roles", roleRoutes);
 
 // TODO: daftarkan route modul lain di sini setelah dibangun
-// router.use("/roles", roleRoutes);
 // router.use("/permissions", permissionRoutes);
 
 export default router;
