@@ -34,13 +34,13 @@ export class RoleController {
     ApiResponse.created(res, role, "Role berhasil dibuat");
   };
 
-  update = async (req: Request, res: Response): Promise<void> => {
+  update = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
     const dto = req.body as UpdateRoleInput;
     const role = await this.updateRoleUseCase.execute(req.params.id, dto);
     ApiResponse.success(res, role, "Role berhasil diperbarui");
   };
 
-  delete = async (req: Request, res: Response): Promise<void> => {
+  delete = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
     await this.deleteRoleUseCase.execute(req.params.id);
     ApiResponse.noContent(res);
   };
@@ -56,12 +56,12 @@ export class RoleController {
     );
   };
 
-  detail = async (req: Request, res: Response): Promise<void> => {
+  detail = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
     const role = await this.getRoleDetailUseCase.execute(req.params.id);
     ApiResponse.success(res, role, "Berhasil mengambil detail role");
   };
 
-  assignPermissions = async (req: Request, res: Response): Promise<void> => {
+  assignPermissions = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
     const dto = req.body as AssignPermissionsInput;
     const permissions = await this.assignPermissionToRoleUseCase.execute({
       roleId: req.params.id,
@@ -74,7 +74,7 @@ export class RoleController {
     );
   };
 
-  assignToUser = async (req: Request, res: Response): Promise<void> => {
+  assignToUser = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
     const dto = req.body as AssignRoleToUserInput;
     await this.assignRoleToUserUseCase.execute({
       userId: dto.userId,
@@ -83,7 +83,10 @@ export class RoleController {
     ApiResponse.success(res, null, "Role berhasil diberikan ke user");
   };
 
-  removeFromUser = async (req: Request, res: Response): Promise<void> => {
+  removeFromUser = async (
+    req: Request<{ id: string; userId: string }>,
+    res: Response
+  ): Promise<void> => {
     await this.removeRoleFromUserUseCase.execute({
       userId: req.params.userId,
       roleId: req.params.id,

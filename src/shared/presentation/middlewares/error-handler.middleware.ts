@@ -13,10 +13,9 @@ import { ApiResponse } from "../utils/api-response";
  */
 export const errorHandlerMiddleware = (
   err: unknown,
-  req: Request,
+  _req: Request,
   res: Response,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  next: NextFunction,
+  _next: NextFunction
 ): void => {
   // 1. Error yang sudah kita definisikan sendiri (operational error)
   if (err instanceof AppError) {

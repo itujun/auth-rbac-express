@@ -26,13 +26,13 @@ export class PermissionController {
     ApiResponse.created(res, permission, "Permission berhasil dibuat");
   };
 
-  update = async (req: Request, res: Response): Promise<void> => {
+  update = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
     const dto = req.body as UpdatePermissionInput;
     const permission = await this.updatePermissionUseCase.execute(req.params.id, dto);
     ApiResponse.success(res, permission, "Permission berhasil diperbarui");
   };
 
-  delete = async (req: Request, res: Response): Promise<void> => {
+  delete = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
     const { wasInUse } = await this.deletePermissionUseCase.execute(req.params.id);
     const message = wasInUse
       ? "Permission berhasil dihapus. Permission ini sebelumnya dipakai di beberapa role, role tersebut otomatis kehilangan permission ini."
